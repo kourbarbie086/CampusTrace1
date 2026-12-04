@@ -1,0 +1,332 @@
+.feed-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.feed-toolbar {
+  padding: 1.1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.feed-toolbar-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.feed-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.feed-search-box {
+  width: 100%;
+}
+
+.feed-error-banner {
+  padding: 1rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  border: 1px solid rgba(244, 63, 94, 0.4);
+  background: rgba(244, 63, 94, 0.08);
+  color: var(--accent-rose);
+}
+
+.feed-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.feed-card {
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.feed-card.is-announcement {
+  border-color: rgba(245, 158, 11, 0.45);
+  box-shadow: 0 8px 30px rgba(245, 158, 11, 0.08);
+}
+
+.feed-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.feed-author {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.feed-author-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--primary), var(--accent-cyan));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.feed-author-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.feed-author-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.feed-author-name {
+  font-size: 0.98rem;
+  color: var(--text-primary);
+}
+
+.feed-sub-meta {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.feed-role-pill,
+.feed-pinned-pill,
+.feed-announcement-pill,
+.feed-hostel-pill {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+}
+
+.feed-role-pill.role-admin {
+  background: rgba(244, 63, 94, 0.16);
+  color: var(--accent-rose);
+}
+
+.feed-role-pill.role-hostel_admin {
+  background: rgba(6, 182, 212, 0.16);
+  color: var(--accent-cyan);
+}
+
+.feed-role-pill.role-student {
+  background: rgba(13, 148, 136, 0.12);
+  color: var(--primary-dark);
+}
+
+.feed-pinned-pill {
+  background: rgba(16, 185, 129, 0.16);
+  color: #047857;
+}
+
+.feed-announcement-pill {
+  background: rgba(245, 158, 11, 0.18);
+  color: #b45309;
+}
+
+.feed-hostel-pill {
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+}
+
+.feed-owner-actions {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.feed-action-sm {
+  padding: 0.35rem 0.7rem !important;
+  font-size: 0.78rem !important;
+}
+
+.feed-post-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.feed-post-content {
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  white-space: pre-wrap;
+  margin: 0;
+}
+
+.feed-post-image {
+  border-radius: 12px;
+  overflow: hidden;
+  max-height: 360px;
+  border: 1px solid var(--border-secondary);
+}
+
+.feed-post-image img {
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  display: block;
+}
+
+.feed-card-footer {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border-secondary);
+}
+
+.feed-interact-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-secondary);
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.feed-interact-btn:hover {
+  border-color: var(--primary);
+  color: var(--text-primary);
+}
+
+.feed-interact-btn.liked {
+  border-color: rgba(244, 63, 94, 0.5);
+  background: rgba(244, 63, 94, 0.12);
+  color: var(--accent-rose);
+}
+
+.feed-interact-btn.active {
+  border-color: var(--primary);
+  background: rgba(13, 148, 136, 0.12);
+  color: var(--primary-dark);
+}
+
+.feed-comments-panel {
+  margin-top: 0.35rem;
+  padding-top: 0.85rem;
+  border-top: 1px dashed var(--border-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.feed-comments-status {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.feed-comments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.feed-comment-row {
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-secondary);
+}
+
+.feed-comment-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+}
+
+.feed-comment-meta {
+  color: var(--text-muted);
+  font-size: 0.76rem;
+}
+
+.feed-comment-del {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0.1rem 0.35rem;
+}
+
+.feed-comment-del:hover {
+  color: var(--accent-rose);
+}
+
+.feed-comment-body {
+  margin: 0.3rem 0 0;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.feed-comment-form {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.feed-comment-form .input-field {
+  flex: 1;
+}
+
+.feed-checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  padding-bottom: 0.6rem;
+}
+
+.hostel-info-banner {
+  padding: 1.15rem 1.35rem;
+  margin-bottom: 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.hostel-info-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.5rem;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  margin-top: 0.35rem;
+}
+
+.mode-switch-bar {
+  display: flex;
+  gap: 0.65rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}

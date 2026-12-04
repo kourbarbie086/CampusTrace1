@@ -1,0 +1,192 @@
+.campus-page, .hostel-page {
+  animation: fadeIn 0.4s ease-out;
+}
+
+/* Filter Section Container */
+.filter-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-2xl);
+  background: var(--bg-secondary);
+  padding: var(--space-lg);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-secondary);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Filter Bar (Search & Selects) */
+.filter-bar {
+  display: flex;
+  gap: var(--space-md);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* Enhanced Search Box */
+.search-box {
+  flex: 1;
+  min-width: 300px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 1rem;
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.85rem 1rem 0.85rem 2.8rem;
+  background: var(--bg-tertiary);
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-lg);
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.search-input:focus {
+  background: var(--bg-secondary);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px var(--primary-glow);
+  outline: none;
+}
+
+.search-input:focus + .search-icon {
+  color: var(--primary);
+  transform: scale(1.1);
+}
+
+.clear-search {
+  position: absolute;
+  right: 0.75rem;
+  width: 24px;
+  height: 24px;
+  background: var(--border-secondary);
+  border-radius: 50%;
+  color: var(--text-secondary);
+  font-size: 0.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.clear-search:hover {
+  background: var(--accent-rose-light);
+  color: var(--accent-rose);
+}
+
+/* Select Wrapper (for Hostel/Category dropdowns) */
+.select-wrapper {
+  position: relative;
+  min-width: 200px;
+}
+
+.select-icon {
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  font-size: 0.9rem;
+}
+
+.hostel-select, .category-select {
+  width: 100%;
+  padding: 0.85rem 1rem 0.85rem 2.5rem;
+  background: var(--bg-tertiary);
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-lg);
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.9rem;
+  appearance: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.hostel-select:focus, .category-select:focus {
+  background: var(--bg-secondary);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px var(--primary-glow);
+  outline: none;
+}
+
+/* Empty State Polish */
+.empty-state {
+  padding: 4rem 2rem;
+  background: var(--bg-secondary);
+  border: 2px dashed var(--border-secondary);
+  border-radius: var(--radius-xl);
+  text-align: center;
+}
+
+.empty-state-icon {
+  font-size: 3.5rem;
+  margin-bottom: 1.5rem;
+  filter: grayscale(0.5);
+  opacity: 0.6;
+}
+
+.empty-state-title {
+  color: var(--text-primary);
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.empty-state-text {
+  color: var(--text-muted);
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .search-box {
+    min-width: 100%;
+  }
+
+  .select-wrapper {
+    min-width: 100%;
+  }
+
+  .filter-section {
+    padding: var(--space-md);
+  }
+}
+
+.hub-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: var(--space-xl);
+  padding: var(--space-md) var(--space-lg);
+}
+
+.hub-pagination-info {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.hub-pagination-actions {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.hub-pagination-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.date-filter-input {
+  min-width: 145px;
+}

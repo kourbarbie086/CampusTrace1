@@ -1,0 +1,339 @@
+/* ============================================
+   Sidebar — Premium Navigation
+   ============================================ */
+
+.sidebar {
+  width: var(--sidebar-width);
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: var(--bg-secondary);
+  border-right: 1px solid var(--border-secondary);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition-slow);
+
+  /* Entry animation */
+  animation: sidebarSlideIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes sidebarSlideIn {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* ---- Mobile Toggle Button (Top-Left of Sidebar) ---- */
+.sidebar-toggle-btn {
+  display: none; /* Hidden on desktop */
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  width: 42px;
+  height: 42px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-secondary);
+  border-radius: var(--radius-md);
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  z-index: 210;
+}
+
+.sidebar-toggle-btn .toggle-bar {
+  width: 20px;
+  height: 2.5px;
+  background: var(--primary);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.sidebar-toggle-btn:hover {
+  background: var(--accent-teal-soft);
+  border-color: var(--primary-light);
+  transform: scale(1.05);
+}
+
+/* When sidebar is open, show X animation */
+.sidebar.show .sidebar-toggle-btn .toggle-bar:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.sidebar.show .sidebar-toggle-btn .toggle-bar:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.sidebar.show .sidebar-toggle-btn .toggle-bar:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* ---- Sidebar Header ---- */
+.sidebar-header {
+  height: 140px;
+  padding: 2.5rem var(--space-xl) 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid var(--border-secondary);
+  position: relative;
+}
+
+/* ---- Sidebar Logo ---- */
+.sidebar-logo {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 80px;
+  width: 80px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 4px solid var(--primary-light);
+  box-shadow: 0 0 20px rgba(13, 148, 136, 0.2);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+  animation: logoTeleport 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+  opacity: 0;
+  position: relative;
+}
+
+.sidebar-logo::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  background: var(--primary-light);
+  opacity: 0;
+  animation: logoGlowEffect 2.5s ease-in-out infinite;
+}
+
+@keyframes logoTeleport {
+  0% {
+    transform: scale(1.5) translateY(-50px);
+    opacity: 0;
+    box-shadow: 0 0 50px var(--primary-light);
+  }
+  60% {
+    transform: scale(0.9) translateY(5px);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+    box-shadow: var(--shadow-sm);
+  }
+}
+
+@keyframes logoGlowEffect {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.15;
+    transform: scale(1.2);
+  }
+}
+
+.sidebar-logo:hover {
+  transform: rotate(5deg) scale(1.05);
+  border-color: var(--primary);
+}
+
+.sidebar-logo .logo-img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  transform: scale(1.3);
+}
+
+/* ---- Navigation ---- */
+.sidebar-nav {
+  flex: 1;
+  padding: var(--space-xl) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xl);
+}
+
+.section-label {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  letter-spacing: 0.15em;
+  padding-left: var(--space-md);
+  margin-bottom: 0.5rem;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: 0.9rem var(--space-md);
+  color: var(--text-secondary);
+  border-radius: var(--radius-lg);
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+
+.nav-link:hover {
+  color: var(--primary);
+  background: var(--bg-tertiary);
+}
+
+.nav-link.active {
+  color: var(--primary);
+  background: var(--accent-teal-soft);
+}
+
+.nav-badge {
+  margin-left: auto;
+  background: var(--accent-rose);
+  color: #fff;
+  font-size: 0.7rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  transition: all 0.25s ease;
+}
+
+/* ---- Sidebar Footer ---- */
+.sidebar-footer {
+  padding: 0.75rem;
+  border-top: 1px solid var(--border-secondary);
+}
+
+.profile-btn-container {
+  cursor: pointer;
+}
+
+.profile-mini-card {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-secondary);
+  border-radius: var(--radius-md);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  width: 100%;
+}
+
+.profile-mini-card:hover {
+  background: var(--bg-secondary);
+  transform: translateY(-1px);
+  border-color: var(--primary-light);
+}
+
+.profile-avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.65rem;
+  flex-shrink: 0;
+}
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  flex: 1;
+}
+
+.profile-name {
+  font-size: 1.0rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.profile-status {
+  font-size: 0.5rem;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+.profile-arrow {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  transition: transform 0.2s ease;
+}
+
+.profile-mini-card:hover .profile-arrow {
+  transform: translateX(3px);
+  color: var(--primary);
+}
+
+.sidebar-logout {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-md);
+  padding: 0.7rem 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.85rem;
+  border-radius: var(--radius-md);
+  transition: all 0.2s ease;
+  margin-top: 0.5rem;
+}
+
+.sidebar-logout:hover {
+  color: var(--accent-rose);
+  background: #fff1f2;
+}
+
+.logout-icon {
+  font-size: 1.1rem;
+}
+
+/* ---- Mobile Bottom Nav ---- */
+.mobile-nav {
+  display: none;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 1024px) {
+  .sidebar {
+    transform: translateX(-100%);
+    box-shadow: none;
+    animation: none; /* CRITICAL: disable the sidebarSlideIn animation on mobile so transform toggles work */
+  }
+
+  .sidebar.show {
+    transform: translateX(0);
+    box-shadow: var(--shadow-lg);
+  }
+
+  /* Show the toggle button on mobile */
+  .sidebar-toggle-btn {
+    display: flex;
+  }
+
+  /* Add top padding to header so toggle doesn't overlap logo */
+  .sidebar-header {
+    padding-top: 4rem;
+  }
+}

@@ -1,0 +1,286 @@
+/* ============================================
+   ItemModal — Premium Report Form Styles
+   ============================================ */
+
+.item-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+/* ---- Type Toggle: I Lost / I Found ---- */
+.type-toggle {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.35rem;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-secondary);
+}
+
+.type-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-lg);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  color: var(--text-secondary);
+  background: transparent;
+  border: 2px solid transparent;
+  position: relative;
+  overflow: hidden;
+}
+
+.type-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.type-btn:hover {
+  transform: translateY(-1px);
+}
+
+/* Lost button - hover state */
+.type-btn:not(.active):first-child:hover {
+  color: #e11d48;
+  background: rgba(244, 63, 94, 0.05);
+}
+
+/* Found button - hover state */
+.type-btn:not(.active):last-child:hover {
+  color: #059669;
+  background: rgba(16, 185, 129, 0.05);
+}
+
+/* Active Lost */
+.type-btn.active.lost {
+  background: linear-gradient(135deg, #fff1f2, #ffe4e6);
+  border-color: #fda4af;
+  color: #be123c;
+  box-shadow: 0 4px 15px rgba(244, 63, 94, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  transform: translateY(-1px);
+}
+
+.type-btn.active.lost::before {
+  background: linear-gradient(135deg, rgba(244, 63, 94, 0.08), transparent);
+  opacity: 1;
+}
+
+/* Active Found */
+.type-btn.active.found {
+  background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+  border-color: #6ee7b7;
+  color: #047857;
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  transform: translateY(-1px);
+}
+
+.type-btn.active.found::before {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), transparent);
+  opacity: 1;
+}
+
+/* Pulse animation on active state */
+.type-btn.active {
+  animation: typeTogglePop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes typeTogglePop {
+  0% { transform: scale(0.95); }
+  50% { transform: scale(1.02) translateY(-2px); }
+  100% { transform: scale(1) translateY(-1px); }
+}
+
+/* ---- Form Row (two-column) ---- */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+
+@media (max-width: 600px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- Form Error ---- */
+.form-error {
+  padding: 0.75rem 1rem;
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  border-radius: var(--radius-md);
+  color: #be123c;
+  font-size: 0.85rem;
+  font-weight: 500;
+  animation: scaleIn 0.2s ease;
+}
+
+/* ---- File Upload ---- */
+.file-upload-container {
+  width: 100%;
+  border: 2px dashed var(--border-secondary);
+  border-radius: var(--radius-lg);
+  background: var(--bg-tertiary);
+  transition: all var(--transition-normal);
+  overflow: hidden;
+}
+
+.file-upload-container:hover {
+  border-color: var(--primary);
+  background: rgba(13, 148, 136, 0.03);
+}
+
+.file-upload-container.has-image {
+  border-style: solid;
+  border-color: var(--primary-light);
+}
+
+.drag-drop-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  padding: 2.5rem 1rem;
+  text-align: center;
+}
+
+.upload-icon-container {
+  width: 54px;
+  height: 54px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-secondary);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  margin-bottom: 0.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.upload-text-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.upload-main-text {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.upload-sub-text {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.browse-btn {
+  margin-top: 0.5rem;
+  padding: 0.5rem 1.4rem;
+  background: var(--primary);
+  color: #fff;
+  border-radius: var(--radius-md);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(13, 148, 136, 0.2);
+}
+
+.browse-btn:hover {
+  transform: translateY(-1px);
+  background: var(--primary-dark);
+  box-shadow: 0 6px 15px rgba(13, 148, 136, 0.3);
+}
+
+.image-preview-wrapper {
+  position: relative;
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+}
+
+.upload-preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: var(--bg-tertiary);
+}
+
+.remove-upload-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transition: all 0.2s ease;
+  z-index: 10;
+  cursor: pointer;
+}
+
+.remove-upload-btn:hover {
+  background: var(--accent-rose);
+  transform: scale(1.1);
+}
+
+/* ---- Privacy Warning ---- */
+.privacy-warning {
+  display: flex;
+  gap: var(--space-md);
+  padding: 1.25rem;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: var(--radius-lg);
+  animation: scaleIn 0.3s ease;
+}
+
+.warning-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.privacy-warning strong {
+  font-size: 0.9rem;
+  color: #c2410c;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.privacy-warning p {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ---- Submit Button ---- */
+.submit-btn {
+  width: 100%;
+  margin-top: var(--space-sm);
+  padding: 0.95rem !important;
+  font-size: 1rem !important;
+  border-radius: var(--radius-lg) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em;
+}
